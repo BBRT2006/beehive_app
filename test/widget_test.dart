@@ -3,10 +3,20 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:beehive_app/main.dart';
 
 void main() {
+  setUpAll(() async {
+    SharedPreferences.setMockInitialValues({});
+    await Supabase.initialize(
+      url: 'https://example.supabase.co',
+      publishableKey: 'sb_publishable_test',
+    );
+  });
+
   testWidgets('App builds and shows auth screen', (WidgetTester tester) async {
     // Build the BeehiveApp and trigger a frame.
     await tester.pumpWidget(const BeehiveApp());
